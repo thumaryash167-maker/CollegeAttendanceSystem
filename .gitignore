@@ -1,0 +1,13 @@
+# NetBeans build output
+build/
+dist/
+
+# Java
+*.class
+*.log
+
+# NetBeans private files
+nbproject/private/
+
+# Windows
+Thumbs.db

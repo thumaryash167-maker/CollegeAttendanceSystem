@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+<style>
+body{
+  font-family:Segoe UI;
+  background:linear-gradient(135deg,#2563eb,#1e3a8a);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+.box{
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  width:350px;
+}
+input,select{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+button{
+  width:100%;
+  padding:12px;
+  background:#2563eb;
+  border:none;
+  color:white;
+  border-radius:8px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Register</h2>
+
+<form action="Register" method="post">
+
+    <input type="text" name="fullName" placeholder="Full Name" required>
+    
+    <input type="email" name="email" placeholder="Email" required>
+    
+    <input type="text" name="username" placeholder="Username" required>
+    
+    <input type="password" name="password" placeholder="Password" required>
+    
+    <select name="role">
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+        <option value="parent">Parent</option>
+    </select>
+    <input type="text"
+       name="studentRollNo"
+       id="studentRollNo"
+       placeholder="Child Roll Number"
+       style="display:none;">
+
+    
+    <button type="submit">Register</button>
+
+</form>
+
+<p style="text-align:center;margin-top:10px;">
+    <a href="login.html">Back to Login</a>
+</p>
+
+</div>
+    
+<script>
+const roleSelect = document.querySelector("select[name='role']");
+const rollInput  = document.getElementById("studentRollNo");
+
+roleSelect.addEventListener("change", function () {
+    if (this.value === "parent") {
+        rollInput.style.display = "block";
+        rollInput.required = true;
+    } else {
+        rollInput.style.display = "none";
+        rollInput.required = false;
+        rollInput.value = "";
+    }
+});
+</script>
+    
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>College Attendance | Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+    box-sizing: border-box;
+}
+
+/* =========================
+   LIVE ANALYTICS BACKGROUND
+========================= */
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', Inter, sans-serif;
+    overflow: hidden;
+}
+
+.analytics-bg {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    z-index: 0;
+}
+
+#analyticsCanvas {
+    width: 100%;
+    height: 100%;
+}
+
+/* =========================
+   LOGIN CARD
+========================= */
+.login-wrapper {
+    position: relative;
+    z-index: 5;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-box {
+    width: 90%;
+    max-width: 420px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 18px;
+    padding: 42px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+    backdrop-filter: blur(10px);
+    animation: fadeUp 0.7s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 5px;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.input-group input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.25);
+}
+
+/* =========================
+   BUTTON
+========================= */
+.login-box button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.login-box button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 30px rgba(37,99,235,0.45);
+}
+
+/* =========================
+   ERROR MESSAGE
+========================= */
+#error {
+    margin-top: 14px;
+    text-align: center;
+    font-weight: 600;
+    color: #dc2626;
+}
+
+/* =========================
+   REGISTER LINK
+========================= */
+.register {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.register p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.register a {
+    color: #2563eb;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LIVE BACKGROUND -->
+<div class="analytics-bg">
+    <canvas id="analyticsCanvas"></canvas>
+</div>
+
+<!-- LOGIN -->
+<div class="login-wrapper">
+    <div class="login-box">
+
+        <h2>Login</h2>
+        <div class="subtitle">College Attendance & Analytics System</div>
+
+        <!-- ✅ SAME LOGIC (DO NOT TOUCH) -->
+        <form action="LoginServlet" method="post">
+
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" name="username" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <!-- ✅ ERROR MESSAGE (UNCHANGED LOGIC) -->
+        <p id="error">
+            <script>
+                const params = new URLSearchParams(window.location.search);
+                if (params.get("error") === "invalid") {
+                    document.write("Invalid Username or Password!");
+                }
+                if (params.get("error") === "server_error") {
+                    document.write("Server Error! Try Again.");
+                }
+            </script>
+        </p>
+
+        <div class="register">
+            <p>Don't have an account?</p>
+            <a href="register.html">Register Here</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- =========================
+     LIVE ANALYTICS SCRIPT
+========================= -->
+<script>
+const canvas = document.getElementById("analyticsCanvas");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+const stats = [
+    "Attendance Tracking",
+    "Student Records",
+    "Faculty Management",
+    "Class Schedules",
+    "Academic Analytics",
+    "Exam Performance",
+    "Department Reports",
+    "College MIS"
+];
+
+
+const particles = Array.from({ length: 45 }).map(() => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    speed: 0.3 + Math.random() * 0.8,
+    text: stats[Math.floor(Math.random() * stats.length)],
+    size: 12 + Math.random() * 8
+}));
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+        ctx.fillStyle = "rgba(255,255,255,0.08)";
+        ctx.font = `${p.size}px Segoe UI`;
+        ctx.fillText(p.text, p.x, p.y);
+
+        p.y -= p.speed;
+        if (p.y < -30) {
+            p.y = canvas.height + 30;
+            p.x = Math.random() * canvas.width;
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
